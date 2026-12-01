@@ -4,6 +4,7 @@ A small website where designers rate the 21 stories found in the DTRS11 meeting 
 
 - **Results** (the start page): a scatter of stories by average strangeness and transferability, and a table of all 21 stories with averages and the spread of ratings for openness, strangeness and transferability.
 - **Rate story**: the story card (the story, its beginning, middle and end, why it is a story), the transcript passage with the three parts highlighted, the three questions on a 1–5 scale with optional comments, and how others have rated it.
+- **Story Finder** (second tab): the 21 story cards beside the full transcripts of meetings 02–20, with each story boxed in place and its beginning, middle and end highlighted. Select a card, or a turn number on it, to jump to that point in the transcript.
 
 ## Files
 
@@ -11,6 +12,7 @@ A small website where designers rate the 21 stories found in the DTRS11 meeting 
 |---|---|
 | `index.html`, `styles.css`, `app.js` | The site |
 | `data.js` | The 21 stories and their transcript passages |
+| `finder.js`, `finder-data.json` | The Story Finder tab and the full transcripts it shows (loaded only when the tab opens) |
 | `config.js` | Where ratings are sent: the only file you edit |
 | `apps-script/Code.gs` | The storage script that runs inside your Google Sheet |
 

@@ -184,6 +184,49 @@ textarea:focus { border-color: var(--accent); outline: none; }
 .comment { border-left: 3px solid var(--line); padding: 2px 0 2px 10px; font-size: 14px; overflow-wrap: anywhere; }
 .comment .score { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 
+/* tabs */
+.tabs { display: flex; gap: 4px; margin-top: 6px; border-bottom: 1px solid var(--line); }
+.tabs a { padding: 8px 14px; text-decoration: none; color: var(--muted); font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: var(--fg); }
+.tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+
+/* Story Finder: 40% cards, 60% transcript */
+.finder { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 28px; align-items: start; }
+.f-left { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; overscroll-behavior: contain; padding: 2px 6px 24px 2px; min-width: 0; }
+.f-cards { display: flex; flex-direction: column; gap: 14px; }
+.f-group { display: flex; gap: 6px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.f-group-num { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+.f-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; }
+.f-card:hover { border-color: var(--faint); }
+.f-card.on { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
+.f-title { font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.25; }
+.f-block { display: flex; flex-direction: column; gap: 4px; }
+.f-arc .arc-head { gap: 4px 8px; }
+.f-turnref { font: inherit; font-size: 12.5px; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; font-variant-numeric: tabular-nums; }
+.f-turnref:hover, .f-turnref:focus-visible { color: var(--fg); text-decoration-color: currentColor; }
+.f-rate { align-self: flex-start; font-size: 13.5px; font-weight: 500; text-decoration: none; }
+.f-right { min-width: 0; }
+.f-flow { display: flex; flex-direction: column; gap: 28px; min-height: 60vh; }
+.f-meeting { display: flex; flex-direction: column; min-width: 0; }
+.f-mhead { position: sticky; top: 0; z-index: 3; background: var(--bg); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 0 8px; border-bottom: 2px solid var(--fg); }
+.f-mnum { font-family: var(--serif); font-size: 18px; font-variant-numeric: tabular-nums; }
+.f-mtitle { font-weight: 600; font-size: 16px; min-width: 0; overflow-wrap: anywhere; }
+.f-mmeta { color: var(--muted); font-size: 12.5px; }
+.f-novideo { color: var(--muted); padding: 12px 0; }
+.f-turn { background: transparent; scroll-margin-top: 70px; }
+.f-band { margin: 10px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; scroll-margin-top: 70px; }
+.f-band.on { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
+.f-band.on .hl { background: color-mix(in srgb, var(--part) 30%, transparent); }
+.f-band-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 9px 14px; cursor: pointer; }
+.f-band-head:hover .f-band-title { text-decoration: underline; text-underline-offset: 3px; }
+.f-band-kicker { font-size: 11.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.f-band-title { font-family: var(--serif); font-size: 17px; }
+.tag { scroll-margin-top: 90px; }
+@media (max-width: 900px) {
+  .finder { grid-template-columns: minmax(0, 1fr); }
+  .f-left { position: relative; max-height: 60vh; border-bottom: 1px solid var(--line); }
+}
+
 .refs { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 90ch; }
 .refs h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
 .refs h3 { font-size: 13.5px; font-weight: 600; margin-top: 8px; }

@@ -14,7 +14,11 @@
 <div class="page">
   <header class="masthead">
     <a class="brand" href="#results">DTRS11 Story Ratings</a>
-    <p class="lede">Twenty-one stories told by a design team while planning and digesting co-creation workshops in 2015. Rate how open, how strange and how transferable each one feels to you. Ratings are anonymous and everyone sees the combined results.</p>
+    <p class="lede">Twenty-one stories told by a design team while planning and digesting co-creation workshops in 2015. Find them in the meeting transcripts, then rate how open, how strange and how transferable each one feels to you. Ratings are anonymous and everyone sees the combined results.</p>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#results" data-tab="ratings">Ratings</a>
+      <a href="#finder" data-tab="finder">Story Finder</a>
+    </nav>
     <p class="demo" id="demo-note" hidden><strong>Demo mode.</strong> Ratings are saved only in this browser until the site is connected to its Google Sheet. See README.md.</p>
     <p class="error" id="load-error" hidden></p>
   </header>
@@ -152,6 +156,23 @@
         </ul>
       </section>
     </section>
+
+    <!-- Story Finder: story cards beside the full transcripts -->
+    <section id="view-finder" class="view" hidden aria-labelledby="finder-title">
+      <div class="results-head">
+        <h1 id="finder-title">Story Finder</h1>
+        <p class="tally">21 full stories in the transcripts of meetings 02–20. Select a story to find it in the transcript.</p>
+      </div>
+      <p class="error" id="finder-error" hidden></p>
+      <div class="finder">
+        <aside class="f-left" id="f-left" aria-label="Stories">
+          <div class="f-cards" id="f-cards"></div>
+        </aside>
+        <section class="f-right" aria-label="Transcripts of meetings 02 to 20">
+          <div class="f-flow" id="f-flow"><p class="empty" id="f-loading">Loading the transcripts…</p></div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
@@ -161,6 +182,7 @@
 
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="finder.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

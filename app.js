@@ -434,8 +434,20 @@
   function route() {
     const h = location.hash.replace(/^#/, '');
     const storyView = h.startsWith('story-');
-    $('#view-results').hidden = storyView;
+    const finderView = h === 'finder' || h.startsWith('finder-');
+    $('#view-results').hidden = storyView || finderView;
     $('#view-story').hidden = !storyView;
+    $('#view-finder').hidden = !finderView;
+    document.querySelectorAll('.tabs a').forEach((a) => {
+      const on = a.getAttribute('data-tab') === (finderView ? 'finder' : 'ratings');
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (finderView) {
+      const target = h.startsWith('finder-') ? h.slice(7) : null;
+      if (!target) window.scrollTo(0, 0);
+      if (window.StoryFinder) window.StoryFinder.show(target);
+      return;
+    }
     if (storyView) renderStory(h.slice(6));
     else renderResults();
     window.scrollTo(0, 0);
@@ -456,15 +468,16 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => { if (!$('#view-results').hidden) renderMap(); }, 120);
   });
-  window.addEventListener('hashchange', async () => {
-    if (!location.hash.startsWith('#story-')) await refresh();
+  window.addEventListener('hashchange', () => {
     route();
+    // switch views at once; bring the results up to date when the sheet answers
+    if (!$('#view-results').hidden) refresh().then(() => { if (!$('#view-results').hidden) renderResults(); });
   });
   aggregate();
   route();
   refresh().then(() => {
     // fill in the community numbers without resetting a form someone has started
     if (!$('#view-story').hidden && current) renderCommunity(current);
-    else renderResults();
+    else if (!$('#view-results').hidden) renderResults();
   });
 })();
