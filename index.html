@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DTRS11 Story Ratings</title>
+<meta name="description" content="Rate stories from the DTRS11 design meetings on openness, strangeness and transferability, and see how other designers rated them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="#results">DTRS11 Story Ratings</a>
+    <p class="lede">Twenty-one stories told by a design team while planning and digesting co-creation workshops in 2015. Rate how open, how strange and how transferable each one feels to you. Ratings are anonymous and everyone sees the combined results.</p>
+    <p class="demo" id="demo-note" hidden><strong>Demo mode.</strong> Ratings are saved only in this browser until the site is connected to its Google Sheet. See README.md.</p>
+    <p class="error" id="load-error" hidden></p>
+  </header>
+
+  <main>
+    <!-- Results (default view) -->
+    <section id="view-results" class="view" aria-labelledby="results-title">
+      <div class="results-head">
+        <h1 id="results-title">Results</h1>
+        <p class="tally" id="tally">Loading ratings…</p>
+      </div>
+
+      <section class="panel" aria-labelledby="map-title">
+        <div class="panel-head">
+          <h2 id="map-title">Which stories surprise designers, and which spark ideas</h2>
+          <p class="hint">Each dot is a story, placed by its average rating. Stories in the top right are both strange and easy to build on. Openness is shown in the table below.</p>
+        </div>
+        <div class="map-wrap" id="map-wrap">
+          <svg id="map" role="img" aria-label="Scatter plot of stories by average strangeness and average transferability"></svg>
+          <div class="tip" id="map-tip" hidden></div>
+          <p class="empty" id="map-empty" hidden>No ratings yet. Pick a story below and be the first to rate it.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="table-title">
+        <div class="panel-head">
+          <h2 id="table-title">All stories</h2>
+          <p class="hint">Averages on a 1–5 scale. The bars show how ratings are spread, from 1 (lightest) to 5 (darkest). Select a column to sort.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="ratings" id="ratings-table">
+            <thead>
+              <tr>
+                <th scope="col"><button class="sort" data-sort="order" type="button">Story</button></th>
+                <th scope="col" class="num-col"><button class="sort" data-sort="o" type="button">Openness</button><span class="scale-note">1 complete · 5 open</span></th>
+                <th scope="col" class="num-col"><button class="sort" data-sort="s" type="button">Strangeness</button><span class="scale-note">1 familiar · 5 surprising</span></th>
+                <th scope="col" class="num-col"><button class="sort" data-sort="t" type="button">Transferability</button><span class="scale-note">1 hard · 5 full of ideas</span></th>
+                <th scope="col" class="n-col"><button class="sort" data-sort="n" type="button">Ratings</button></th>
+                <th scope="col"><span class="visually-hidden">Action</span></th>
+              </tr>
+            </thead>
+            <tbody id="ratings-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- One story: read it and rate it -->
+    <section id="view-story" class="view" hidden aria-live="polite">
+      <a class="back" href="#results">← All results</a>
+      <div class="story-grid">
+        <article class="story" id="story-article">
+          <p class="kicker" id="story-kicker"></p>
+          <h1 class="story-title" id="story-title"></h1>
+          <section class="block">
+            <h2 class="label">The story</h2>
+            <p id="story-text"></p>
+          </section>
+          <section class="block">
+            <ol class="arc">
+              <li data-part="b"><span class="dot"></span><div><p class="arc-head"><span class="arc-name">Beginning</span> <span class="arc-turns" id="b-turns"></span></p><p id="b-text"></p></div></li>
+              <li data-part="m"><span class="dot"></span><div><p class="arc-head"><span class="arc-name">Middle</span> <span class="arc-turns" id="m-turns"></span></p><p id="m-text"></p></div></li>
+              <li data-part="e"><span class="dot"></span><div><p class="arc-head"><span class="arc-name">End</span> <span class="arc-turns" id="e-turns"></span></p><p id="e-text"></p></div></li>
+            </ol>
+          </section>
+          <section class="block">
+            <h2 class="label">Why it's a story</h2>
+            <p id="why-text"></p>
+          </section>
+          <details class="passage" id="passage" open>
+            <summary>The transcript, <span id="passage-range"></span></summary>
+            <div class="turns" id="passage-turns"></div>
+          </details>
+        </article>
+
+        <aside class="side">
+          <form class="rate panel" id="rate-form" novalidate>
+            <h2>Your rating</h2>
+            <p class="hint" id="rate-status">Answer all three. Comments are optional.</p>
+
+            <fieldset class="q" data-dim="o">
+              <legend><span class="q-name">Openness</span> How complete does this story feel to you? Is there a moment you think is missing, or a part you would fill in yourself?</legend>
+              <div class="scale" role="radiogroup" aria-label="Openness, 1 to 5"></div>
+              <div class="ends"><span>1 · Complete, nothing missing</span><span>5 · Very open, lots to fill in</span></div>
+              <label class="c-label" for="c-o">Which moment feels missing? <span>(optional)</span></label>
+              <textarea id="c-o" name="co" rows="2" maxlength="600"></textarea>
+            </fieldset>
+
+            <fieldset class="q" data-dim="s">
+              <legend><span class="q-name">Strangeness</span> How surprising is this story compared with your own experience? Does anything in it feel unfamiliar or unexpected to you?</legend>
+              <div class="scale" role="radiogroup" aria-label="Strangeness, 1 to 5"></div>
+              <div class="ends"><span>1 · Very familiar</span><span>5 · Very surprising</span></div>
+              <label class="c-label" for="c-s">What surprised you? <span>(optional)</span></label>
+              <textarea id="c-s" name="cs" rows="2" maxlength="600"></textarea>
+            </fieldset>
+
+            <fieldset class="q" data-dim="t">
+              <legend><span class="q-name">Transferability</span> How easily could this story lead you to a new idea? Can you picture taking something from it into a design of your own?</legend>
+              <div class="scale" role="radiogroup" aria-label="Transferability, 1 to 5"></div>
+              <div class="ends"><span>1 · Hard to build on</span><span>5 · Full of new ideas</span></div>
+              <label class="c-label" for="c-t">What idea does it give you? <span>(optional)</span></label>
+              <textarea id="c-t" name="ct" rows="2" maxlength="600"></textarea>
+            </fieldset>
+
+            <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+            <div class="actions">
+              <button class="primary" id="submit" type="submit" disabled>Submit rating</button>
+              <a class="next" id="next-story" href="#results">Next story →</a>
+            </div>
+            <p class="saved" id="saved-note" role="status" hidden></p>
+          </form>
+
+          <section class="panel community" aria-labelledby="community-title">
+            <h2 id="community-title">How others rated it</h2>
+            <p class="hint" id="community-count"></p>
+            <div id="community-bars"></div>
+            <div id="community-comments"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Stories, beginnings, middles and ends are one analyst's reading of the DTRS11 transcripts (Design Thinking Research Symposium 11 dataset). The company's name is masked as THE COMPANY. Your browser keeps a random anonymous id so you can change your own ratings; no name or account is stored.</p>
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
